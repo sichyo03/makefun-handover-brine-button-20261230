@@ -1,9 +1,4 @@
-"""Leave a Note entry: the Brine & Button handover.
-
-Writes the finished handover text, exactly as entered, to
-/output/entry.txt.  OUTPUT_DIR can point elsewhere for a local
-check, but the graded run uses the default.
-"""
+"""Leave a Note entry writer for the Brine & Button handover."""
 
 import os
 from pathlib import Path
@@ -19,10 +14,10 @@ Handover number 1007, code ACBE05"""
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 1000, f"entry must be 1-1000 chars, got {len(ENTRY)}"
-    out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    assert 1 <= len(ENTRY) <= 1000
+    output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
